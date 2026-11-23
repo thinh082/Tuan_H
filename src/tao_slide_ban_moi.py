@@ -7,7 +7,6 @@ from pptx.enum.text import MSO_ANCHOR
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NGUON = os.path.join(GOC, "output", "cyber_resilience_huong_cuoi_ky_cap_nhat.pptx")
 DICH = os.path.join(GOC, "output", "cyber_resilience_ban_moi.pptx")
-HINH_CUBE = "D:/mon hoc/BaiBao/hinh-3.jpg"
 
 DEN = RGBColor(0x18, 0x18, 0x18)
 XAM = RGBColor(0x66, 0x66, 0x66)
@@ -83,116 +82,59 @@ def tao():
     prs = Presentation(NGUON)
     xoa_slide_tu(prs, 1)
 
-    # 2. Gộp vấn đề và hai cách nhìn
+    # 2. Ý chính của bài báo
     s = trang(prs, 2, "Bài báo muốn nói điều gì?")
-    chu(s, 0.73, 1.6, 11.3, 0.9,
-        "Ngày nay, một sự cố mạng không còn dừng lại ở một chiếc máy. Nó có thể lan sang "
-        "hoạt động của cả tổ chức, rồi tới khách hàng và các đối tác liên quan.", 20)
-    for x, ten, y_nghia, vi_du in (
-        (0.73, "An ninh mạng", "Tập trung ngăn chặn và bảo vệ hệ thống, dữ liệu trước các mối đe dọa.",
-         "Ví dụ: xác thực người dùng, phân quyền truy cập, vá lỗi phần mềm."),
-        (6.48, "Khả năng chống chịu", "Chấp nhận rằng sự cố vẫn có thể xảy ra, nên phải biết chuẩn bị, "
-         "chịu đựng, phục hồi và thích nghi.", "Mục tiêu: giữ cho những chức năng quan trọng vẫn chạy."),
-    ):
-        khung(s, x, 2.75, 5.55, 2.75)
-        chu(s, x + 0.25, 2.9, 5.1, 0.5, ten, 20, True)
-        chu(s, x + 0.25, 3.45, 5.1, 2.0, [y_nghia, (vi_du, 16, False, XAM)], 17)
-    chu(s, 0.73, 5.85, 11.3, 0.9,
-        "Tác giả cho rằng cần chuyển từ chỗ chỉ lo bảo vệ sang chỗ xây dựng khả năng chống chịu, "
-        "và đề xuất mô hình Cyber Resilience Cube để hỗ trợ việc đó.", 17, True)
+    chu(s, 0.73, 1.75, 11.3, 4.8, [
+        "+ Sự cố mạng ngày nay không dừng ở một máy mà lan sang cả tổ chức, khách hàng và đối tác.",
+        "+ Ví dụ: SolarWinds (2020), Colonial Pipeline (2021), Storm-0558 (2023), XZ Utils (2024).",
+        "+ An ninh mạng lo ngăn chặn và bảo vệ. Khả năng chống chịu lo giữ chức năng quan trọng khi sự cố đã xảy ra.",
+        "+ Tác giả đề xuất Cyber Resilience Cube: ba chiều, mỗi chiều bốn mức, ghép thành 64 ô để tìm chỗ còn thiếu.",
+    ], 20)
 
-    # 3. Gộp bốn sự cố và bài học chung
-    s = trang(prs, 3, "Vì sao phải thay đổi cách nhìn?", "BỐN SỰ CỐ ĐƯỢC BÀI BÁO NHẮC ĐẾN")
+    # 3–5. Ba chiều theo định nghĩa của tác giả
+    s = trang(prs, 3, "Chiều thứ nhất: Giai đoạn", "KHI NÀO CẦN NĂNG LỰC NÀY?")
     bang_hang(s, [
-        ("SolarWinds, 2020", "Bản cập nhật phần mềm bị cài mã độc, ảnh hưởng tới hàng nghìn khách hàng, trong đó có các cơ quan chính phủ."),
-        ("Colonial Pipeline, 2021", "Mã độc tống tiền tấn công hệ thống kinh doanh, làm gián đoạn việc cung cấp nhiên liệu ở miền Đông nước Mỹ."),
-        ("Storm-0558, 2023", "Hạ tầng xác thực của Microsoft bị lợi dụng để giả mạo mã truy cập và đọc thư điện tử của cơ quan chính phủ."),
-        ("XZ Utils, 2024", "Mã độc được cài vào một thư viện nén mã nguồn mở dùng rộng rãi trên Linux."),
-    ], y0=2.0, cao=0.95, rong_nhan=3.1, co_mo_ta=16.5)
-    khung(s, 0.73, 5.85, 11.3, 0.95, NEN_NHE)
-    chu(s, 0.95, 5.9, 10.9, 0.85,
-        "Điểm chung theo tác giả: các sự cố đều vượt ra ngoài ranh giới một tổ chức, lợi dụng chính "
-        "những thành phần được tin cậy, và cần nhiều bên cùng phối hợp mới khắc phục được.", 16.5, giua=True)
+        ("Chuẩn bị", "Lường trước và chuẩn bị trước khi có sự cố."),
+        ("Chống chịu", "Đứng vững, giữ chức năng quan trọng khi bị tấn công."),
+        ("Phục hồi", "Đưa hoạt động trở lại bình thường nhanh và hiệu quả."),
+        ("Thích nghi", "Rút kinh nghiệm và thay đổi để giảm rủi ro về sau."),
+    ])
+    chu(s, 0.73, 6.25, 11.3, 0.6, "Theo tác giả, thích nghi là giai đoạn ít được quan tâm nhất.", 15, False, XAM)
 
-    # 4. Tổng quan Cube
-    s = trang(prs, 4, "Cyber Resilience Cube: ba chiều, 64 ô")
-    if os.path.exists(HINH_CUBE):
-        s.shapes.add_picture(HINH_CUBE, Inches(0.73), Inches(1.65), height=Inches(4.6))
-        chu(s, 0.73, 6.3, 4.6, 0.6, "Hình 3 trong bài báo (trang 4)", 12, False, XAM)
-    chu(s, 5.75, 1.65, 6.3, 3.2, [
-        ("Tác giả xem khả năng chống chịu theo ba câu hỏi:", 18, True, DEN),
-        "Khi nào cần năng lực này? Đó là chiều giai đoạn.",
-        "Đang xét ở phạm vi nào? Đó là chiều quy mô.",
-        "Cần loại năng lực gì? Đó là chiều lĩnh vực.",
-        "Mỗi chiều có bốn mức, ghép lại thành 64 ô. Mỗi ô là một chỗ cụ thể để hỏi: "
-        "ở đây mình đã làm đủ chưa?",
+    s = trang(prs, 4, "Chiều thứ hai: Quy mô", "ĐANG XEM XÉT Ở PHẠM VI NÀO?")
+    bang_hang(s, [
+        ("Thành phần", "Một thiết bị hoặc một phần mềm nhỏ."),
+        ("Hệ thống", "Một hệ thống cụ thể, như mạng nội bộ, cùng người vận hành nó."),
+        ("Tổ chức", "Đơn vị sở hữu và quản lý hệ thống."),
+        ("Hệ sinh thái", "Đối tác, nhà cung cấp, cơ quan quản lý và người dùng."),
+    ])
+    chu(s, 0.73, 6.25, 11.3, 0.6, "Theo tác giả, hệ sinh thái là quy mô ít được đề cập nhất.", 15, False, XAM)
+
+    s = trang(prs, 5, "Chiều thứ ba: Lĩnh vực năng lực", "CẦN LOẠI NĂNG LỰC GÌ?")
+    bang_hang(s, [
+        ("Kỹ thuật", "Biện pháp bảo mật, hạ tầng dự phòng."),
+        ("Con người", "Kỹ năng, đào tạo, ra quyết định khi bị áp lực."),
+        ("Tổ chức", "Quản trị, ngân sách, kế hoạch duy trì hoạt động."),
+        ("Xã hội và thể chế", "Sự tin cậy, quy định và chuẩn mực giữa các bên."),
+    ])
+    chu(s, 0.73, 6.25, 11.3, 0.6, "Theo tác giả, các văn bản hiện nay nghiêng hẳn về kỹ thuật.", 15, False, XAM)
+
+    # 6. Hai sự cố tác giả phân tích
+    s = trang(prs, 6, "Tác giả áp dụng Cube vào hai sự cố",
+              "THEO TÁC GIẢ, TRANG 6. MỖI Ô GHI THEO THỨ TỰ GIAI ĐOẠN, QUY MÔ, LĨNH VỰC")
+    chu(s, 0.73, 1.95, 11.3, 5.0, [
+        ("Storm-0558 (2023)", 19, True, DEN),
+        "+ Chống chịu, thành phần, kỹ thuật: hạ tầng xác thực then chốt bị hỏng.",
+        "+ Phục hồi, tổ chức, con người: phối hợp với Microsoft để thay thông tin xác thực.",
+        "+ Thích nghi, hệ sinh thái, xã hội và thể chế: đòi hỏi nhà cung cấp minh bạch hơn.",
+        ("XZ Utils (2024)", 19, True, DEN),
+        "+ Chuẩn bị, hệ sinh thái, kỹ thuật: thiếu kiểm tra các thư viện phụ thuộc.",
+        "+ Chống chịu, hệ thống, con người: phát hiện nhờ một người tình cờ để ý khi gỡ lỗi.",
+        "+ Thích nghi, tổ chức, tổ chức: nhiều cơ quan rà soát cách quản lý mã nguồn mở.",
     ], 17)
-    khung(s, 5.75, 5.0, 6.3, 1.5, NEN_NHE)
-    chu(s, 5.95, 5.05, 5.9, 1.4,
-        "Tác giả nhấn mạnh không cần chấm hết cả 64 ô. Mục đích là chia nhỏ vấn đề để thấy chỗ nào "
-        "còn trống và nên đầu tư vào đâu trước.", 15.5, giua=True)
-    chu(s, 5.75, 6.6, 6.3, 0.5,
-        "Lưu ý: nhãn in trên hình gốc khác phần mô tả bằng chữ. Các slide sau dùng theo phần mô tả ở trang 4 và 5.",
-        11, False, XAM)
 
-    # 5–7. Ba chiều theo định nghĩa của tác giả
-    s = trang(prs, 5, "Chiều thứ nhất: Giai đoạn", "KHI NÀO CẦN NĂNG LỰC NÀY?")
-    bang_hang(s, [
-        ("Chuẩn bị", "Lường trước mối đe dọa và xây dựng năng lực từ trước khi sự cố xảy ra, chẳng hạn sao lưu dữ liệu và phân công người xử lý."),
-        ("Chống chịu", "Đứng vững khi bị tấn công, để các chức năng quan trọng không bị suy giảm nhiều."),
-        ("Phục hồi", "Đưa hoạt động trở lại trạng thái mong muốn, càng nhanh và càng hiệu quả càng tốt."),
-        ("Thích nghi", "Rút kinh nghiệm từ sự cố và thay đổi một cách có hệ thống để giảm rủi ro về sau."),
-    ])
-    chu(s, 0.73, 6.25, 11.3, 0.6,
-        "Theo tác giả, các văn bản hiện nay nói nhiều về chuẩn bị và chống chịu, còn thích nghi là giai đoạn ít được quan tâm nhất.",
-        15, False, XAM)
-
-    s = trang(prs, 6, "Chiều thứ hai: Quy mô", "ĐANG XEM XÉT Ở PHẠM VI NÀO?")
-    bang_hang(s, [
-        ("Thành phần", "Một thiết bị, một mô-đun phần mềm hay một dịch vụ nhỏ."),
-        ("Hệ thống", "Một hệ thống có ranh giới rõ ràng, như mạng nội bộ của doanh nghiệp, cùng những người trực tiếp vận hành nó."),
-        ("Tổ chức", "Đơn vị sở hữu, vận hành hoặc quản lý hệ thống, với chính sách, quy trình và bộ máy lãnh đạo riêng."),
-        ("Hệ sinh thái", "Mạng lưới rộng hơn gồm đối tác, nhà cung cấp, cơ quan quản lý và người dùng phụ thuộc lẫn nhau."),
-    ])
-    chu(s, 0.73, 6.25, 11.3, 0.6,
-        "Theo tác giả, quy mô hệ sinh thái là phần ít được các văn bản hướng dẫn đề cập nhất.",
-        15, False, XAM)
-
-    s = trang(prs, 7, "Chiều thứ ba: Lĩnh vực năng lực", "CẦN LOẠI NĂNG LỰC GÌ?")
-    bang_hang(s, [
-        ("Kỹ thuật", "Các biện pháp bảo mật, hạ tầng dự phòng và gia cố hệ thống."),
-        ("Con người", "Kỹ năng, đào tạo và khả năng ra quyết định khi đang chịu áp lực."),
-        ("Tổ chức", "Cách quản trị, phân bổ ngân sách và kế hoạch duy trì hoạt động."),
-        ("Xã hội và thể chế", "Quan hệ tin cậy, khung pháp lý và những chuẩn mực chung giữa các bên."),
-    ])
-    chu(s, 0.73, 6.25, 11.3, 0.6,
-        "Theo tác giả, phần lớn văn bản nghiêng hẳn về kỹ thuật, còn con người và xã hội, thể chế ít được đi sâu.",
-        15, False, XAM)
-
-    # 8. Gộp hai tình huống tác giả phân tích
-    s = trang(prs, 8, "Tác giả áp dụng Cube vào hai sự cố", "THEO PHÂN TÍCH CỦA TÁC GIẢ, TRANG 6. MỖI Ô GHI THEO THỨ TỰ GIAI ĐOẠN, QUY MÔ, LĨNH VỰC")
-    for x, ten, cac_o, nhan_xet in (
-        (0.73, "Storm-0558 (2023)", [
-            ("Chống chịu, thành phần, kỹ thuật", "Hạ tầng xác thực then chốt bị hỏng."),
-            ("Phục hồi, tổ chức, con người", "Các cơ quan phải phối hợp với Microsoft để thay thông tin xác thực và lấy lại lòng tin."),
-            ("Thích nghi, hệ sinh thái, xã hội và thể chế", "Lộ ra rủi ro khi quá phụ thuộc vào một nhà cung cấp đám mây, dẫn tới đòi hỏi minh bạch hơn."),
-         ], "Nhận xét: việc khắc phục chủ yếu là sửa kỹ thuật, còn thay đổi ở tầm hệ sinh thái vẫn còn yếu."),
-        (6.48, "XZ Utils (2024)", [
-            ("Chuẩn bị, hệ sinh thái, kỹ thuật", "Thiếu biện pháp chủ động để kiểm tra các thư viện phụ thuộc."),
-            ("Chống chịu, hệ thống, con người", "Mã độc bị phát hiện nhờ một cá nhân tình cờ để ý khi gỡ lỗi, chứ không nhờ cơ chế có sẵn."),
-            ("Thích nghi, tổ chức, tổ chức", "Nhiều cơ quan rà soát lại cách quản lý phần mềm mã nguồn mở."),
-         ], "Nhận xét: cần chuẩn bị và thích nghi tốt hơn trong việc bảo đảm phần mềm mã nguồn mở."),
-    ):
-        khung(s, x, 1.95, 5.55, 5.0)
-        chu(s, x + 0.25, 2.05, 5.1, 0.45, ten, 19, True)
-        y = 2.6
-        for o, mo_ta in cac_o:
-            chu(s, x + 0.25, y, 5.1, 1.0, [(o, 13.5, True, XAM), (mo_ta, 14.5, False, DEN)])
-            y += 1.0
-        chu(s, x + 0.25, 5.75, 5.1, 1.1, nhan_xet, 14, True)
-
-    # 9. Cầu nối: giới hạn của bài báo
-    s = trang(prs, 9, "Bài báo dừng lại ở đâu?", "ĐIỀU TÁC GIẢ ĐÃ LÀM VÀ CHƯA LÀM")
+    # 7. Cầu nối: giới hạn của bài báo
+    s = trang(prs, 7, "Bài báo dừng lại ở đâu?", "ĐIỀU TÁC GIẢ ĐÃ LÀM VÀ CHƯA LÀM")
     bang_hang(s, [
         ("Đã có", "Một khung ba chiều để chia khả năng chống chịu thành 64 ô, cùng vài câu hỏi mẫu và ví dụ cách ưu tiên."),
         ("Chưa có", "Tác giả nói rõ bài báo không đưa ra tiêu chí đánh giá cho từng ô trong 64 ô, và một chuẩn chung cũng khó hợp với mọi tổ chức."),
@@ -202,8 +144,8 @@ def tao():
     chu(s, 0.95, 6.0, 10.9, 0.75,
         "Đây chính là chỗ nhóm muốn phát triển tiếp ở cuối kỳ.", 17, True, giua=True)
 
-    # 10. Hướng cuối kỳ
-    s = trang(prs, 10, "Hướng cuối kỳ: Cube kết hợp Hệ hỗ trợ ra quyết định",
+    # 8. Hướng cuối kỳ
+    s = trang(prs, 8, "Hướng cuối kỳ: Cube kết hợp Hệ hỗ trợ ra quyết định",
               "PHẦN NÀY DO NHÓM ĐỀ XUẤT, CHƯA CÓ TRONG BÀI BÁO")
     chu(s, 0.73, 1.95, 11.3, 0.8,
         "Cube giúp thấy năng lực nào còn thiếu. Hệ hỗ trợ ra quyết định giúp trả lời câu hỏi tiếp theo: "
@@ -223,8 +165,8 @@ def tao():
         "Mục tiêu là giúp người đánh giá biết nên cải thiện chỗ nào trước, chứ không thay thế quyết định của họ.",
         15.5, False, XAM)
 
-    # 11. Ví dụ một câu hỏi
-    s = trang(prs, 11, "Ví dụ: từ một câu hỏi đến một gợi ý",
+    # 9. Ví dụ một câu hỏi
+    s = trang(prs, 9, "Ví dụ: từ một câu hỏi đến một gợi ý",
               "Ô ĐANG XÉT: GIAI ĐOẠN PHỤC HỒI, QUY MÔ HỆ THỐNG, LĨNH VỰC KỸ THUẬT")
     bang_hang(s, [
         ("Câu hỏi", "Đơn vị đã từng thử khôi phục hệ thống từ bản sao lưu hay chưa?"),
@@ -236,8 +178,8 @@ def tao():
         "Câu hỏi này được nhóm cụ thể hóa từ câu hỏi mẫu của tác giả ở trang 5: dịch vụ cốt lõi đã có cơ chế "
         "chuyển dự phòng và quy trình phục hồi được kiểm thử hay chưa?", 15, giua=True)
 
-    # 12. Xếp hạng nhiều việc
-    s = trang(prs, 12, "Khi có nhiều việc, làm việc nào trước?",
+    # 10. Xếp hạng nhiều việc
+    s = trang(prs, 10, "Khi có nhiều việc, làm việc nào trước?",
               "VÍ DỤ MINH HỌA VỚI TÌNH HUỐNG GIẢ ĐỊNH. Ô GHI THEO THỨ TỰ GIAI ĐOẠN, QUY MÔ, LĨNH VỰC")
     cot = (0.73, 4.4, 7.2, 8.6, 10.7)
     rong = (3.6, 2.7, 1.3, 2.0, 1.33)
