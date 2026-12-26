@@ -1,0 +1,1478 @@
+{
+  "criteria": [
+    {
+      "id": "C1",
+      "name": "Ảnh hưởng chức năng cốt lõi",
+      "en": "Mission Impact"
+    },
+    {
+      "id": "C2",
+      "name": "Mức thiếu hụt hiện tại",
+      "en": "Capability Gap"
+    },
+    {
+      "id": "C3",
+      "name": "Nguy cơ lan truyền hệ thống",
+      "en": "Systemic Risk"
+    },
+    {
+      "id": "C4",
+      "name": "Tính khả thi triển khai",
+      "en": "Feasibility"
+    }
+  ],
+  "intersections_count": 16,
+  "ahp_scenarios": {
+    "S1": {
+      "name": "S1 — Cân bằng rủi ro (Chính)",
+      "desc": "Ưu tiên Ảnh hưởng cốt lõi (C1) > Thiếu hụt (C2) > Lan truyền (C3) > Khả thi (C4).",
+      "matrix": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0.5,
+          1,
+          2,
+          3
+        ],
+        [
+          0.3333333333333333,
+          0.5,
+          1,
+          2
+        ],
+        [
+          0.25,
+          0.3333333333333333,
+          0.5,
+          1
+        ]
+      ],
+      "n": 4,
+      "weights": [
+        0.4658,
+        0.2771,
+        0.1611,
+        0.096
+      ],
+      "weights_3dp": [
+        0.466,
+        0.277,
+        0.161,
+        0.096
+      ],
+      "lambda_max": 4.031,
+      "CI": 0.0103,
+      "RI": 0.9,
+      "CR": 0.0115,
+      "consistent": true
+    },
+    "S2": {
+      "name": "S2 — Chống lan truyền hệ sinh thái",
+      "desc": "Nhấn mạnh Nguy cơ lan truyền (C3) và Ảnh hưởng cốt lõi (C1) nhằm chặn hiệu ứng domino.",
+      "matrix": [
+        [
+          1,
+          2,
+          1,
+          4
+        ],
+        [
+          0.5,
+          1,
+          0.5,
+          2
+        ],
+        [
+          1,
+          2,
+          1,
+          4
+        ],
+        [
+          0.25,
+          0.5,
+          0.25,
+          1
+        ]
+      ],
+      "n": 4,
+      "weights": [
+        0.3636,
+        0.1818,
+        0.3636,
+        0.0909
+      ],
+      "weights_3dp": [
+        0.364,
+        0.182,
+        0.364,
+        0.091
+      ],
+      "lambda_max": 4.0,
+      "CI": 0.0,
+      "RI": 0.9,
+      "CR": 0.0,
+      "consistent": true
+    },
+    "S3": {
+      "name": "S3 — Ngân sách hạn chế (Quick-Wins)",
+      "desc": "Tăng trọng số Tính khả thi (C4) và Mức thiếu hụt (C2) để ưu tiên giải pháp dễ triển khai ngay.",
+      "matrix": [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0.5,
+          0.3333333333333333,
+          1,
+          0.5
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "n": 4,
+      "weights": [
+        0.2804,
+        0.3116,
+        0.1277,
+        0.2804
+      ],
+      "weights_3dp": [
+        0.28,
+        0.312,
+        0.128,
+        0.28
+      ],
+      "lambda_max": 4.0206,
+      "CI": 0.0069,
+      "RI": 0.9,
+      "CR": 0.0076,
+      "consistent": true
+    }
+  },
+  "bad_cr_example": {
+    "n": 4,
+    "weights": [
+      0.3306,
+      0.2932,
+      0.3205,
+      0.0557
+    ],
+    "weights_3dp": [
+      0.331,
+      0.293,
+      0.321,
+      0.056
+    ],
+    "lambda_max": 8.7571,
+    "CI": 1.5857,
+    "RI": 0.9,
+    "CR": 1.7619,
+    "consistent": false
+  },
+  "rankings": {
+    "Baseline": [
+      {
+        "id": "P1",
+        "phase": "Plan",
+        "scale": "Ecosystem",
+        "domain": "Technical",
+        "label": "Plan – Ecosystem – Technical",
+        "desc": "Kiểm soát phụ thuộc phần mềm & chuỗi cung ứng (SBOM)",
+        "scores": [
+          5.0,
+          5.0,
+          5.0,
+          2.0
+        ],
+        "action": "Thiết lập danh mục SBOM tự động và kiểm tra thư viện bên thứ ba trước khi phát hành.",
+        "wsm_score": 4.25,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 1
+      },
+      {
+        "id": "R1",
+        "phase": "Recover",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Recover – System – Technical",
+        "desc": "Cơ chế dự phòng (Failover) & kiểm thử khôi phục từ bản sao lưu",
+        "scores": [
+          5.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "action": "Xây dựng quy trình diễn tập khôi phục (Restore Drill) định kỳ đo RTO/RPO.",
+        "wsm_score": 4.25,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 2
+      },
+      {
+        "id": "A2",
+        "phase": "Absorb",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Absorb – System – Technical",
+        "desc": "Phân vùng mạng (Segmentation) hạn chế di chuyển ngang",
+        "scores": [
+          5.0,
+          4.0,
+          5.0,
+          2.0
+        ],
+        "action": "Áp dụng phân vùng vùng dữ liệu cốt lõi và chặn kết nối ngang không cần thiết.",
+        "wsm_score": 4.0,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 3
+      },
+      {
+        "id": "D1",
+        "phase": "Adapt",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Adapt – Organization – Human",
+        "desc": "Vòng phản hồi học hỏi & cập nhật quy trình sau sự cố",
+        "scores": [
+          4.0,
+          5.0,
+          3.0,
+          4.0
+        ],
+        "action": "Áp dụng đánh giá sau sự cố (Post-mortem) bắt buộc và cập nhật tài liệu đào tạo.",
+        "wsm_score": 4.0,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 4
+      },
+      {
+        "id": "P4",
+        "phase": "Plan",
+        "scale": "System",
+        "domain": "Human",
+        "label": "Plan – System – Human",
+        "desc": "Đào tạo nhận thức & diễn tập kịch bản sự cố cho đội vận hành",
+        "scores": [
+          4.0,
+          4.0,
+          3.0,
+          5.0
+        ],
+        "action": "Tổ chức diễn tập tabletop định kỳ 6 tháng/lần cho nhóm IT và quản lý vận hành.",
+        "wsm_score": 4.0,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 5
+      },
+      {
+        "id": "D3",
+        "phase": "Adapt",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Adapt – Ecosystem – Social/Inst.",
+        "desc": "Cải tiến hợp đồng minh bạch & giảm phụ thuộc đơn nhà cung cấp cloud",
+        "scores": [
+          4.0,
+          5.0,
+          5.0,
+          1.0
+        ],
+        "action": "Đánh giá phương án dự phòng đa nhà cung cấp và cập nhật yêu cầu minh bạch hợp đồng.",
+        "wsm_score": 3.75,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 6
+      },
+      {
+        "id": "D2",
+        "phase": "Adapt",
+        "scale": "Organization",
+        "domain": "Organizational",
+        "label": "Adapt – Organization – Organizational",
+        "desc": "Rà soát quản trị phần mềm nguồn mở & điều chỉnh chính sách nội bộ",
+        "scores": [
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "action": "Thiết lập quy trình phê duyệt thư viện nguồn mở và rà soát định kỳ chính sách.",
+        "wsm_score": 3.75,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 7
+      },
+      {
+        "id": "R2",
+        "phase": "Recover",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Recover – Organization – Human",
+        "desc": "Phối hợp nhân sự đa phòng ban & đối tác xoay vòng khóa/khôi phục",
+        "scores": [
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "action": "Thiết lập đội ứng phó liên phòng ban và kịch bản xoay vòng khóa/thông tin xác thực.",
+        "wsm_score": 3.75,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 8
+      },
+      {
+        "id": "A3",
+        "phase": "Absorb",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Absorb – Organization – Human",
+        "desc": "Quy trình phân quyền & ra quyết định nhanh dưới áp lực sự cố",
+        "scores": [
+          4.0,
+          3.0,
+          3.0,
+          4.0
+        ],
+        "action": "Ban hành ma trận phân quyền xử lý khẩn cấp (RACI) khi xảy ra gián đoạn dịch vụ.",
+        "wsm_score": 3.5,
+        "tier": "Theo dõi",
+        "rank": 9
+      },
+      {
+        "id": "P2",
+        "phase": "Plan",
+        "scale": "Organization",
+        "domain": "Organizational",
+        "label": "Plan – Organization – Organizational",
+        "desc": "Hoạch định ngân sách & kế hoạch duy trì hoạt động (BCP)",
+        "scores": [
+          4.0,
+          3.0,
+          3.0,
+          4.0
+        ],
+        "action": "Chuẩn hóa ngân sách ứng phó và phân công rõ thẩm quyền ra quyết định khi có sự cố.",
+        "wsm_score": 3.5,
+        "tier": "Theo dõi",
+        "rank": 10
+      },
+      {
+        "id": "A1",
+        "phase": "Absorb",
+        "scale": "Component",
+        "domain": "Technical",
+        "label": "Absorb – Component – Technical",
+        "desc": "Xác thực đa yếu tố (MFA), quản lý khóa & vá lỗ hổng",
+        "scores": [
+          4.0,
+          2.0,
+          3.0,
+          5.0
+        ],
+        "action": "Mở rộng MFA đồng bộ sang toàn bộ tài khoản nội bộ và rút ngắn SLA vá lỗi.",
+        "wsm_score": 3.5,
+        "tier": "Theo dõi",
+        "rank": 11
+      },
+      {
+        "id": "A4",
+        "phase": "Absorb",
+        "scale": "Component",
+        "domain": "Organizational",
+        "label": "Absorb – Component – Organizational",
+        "desc": "Kiểm kê tài sản & quản lý cấu hình chuẩn thiết bị",
+        "scores": [
+          3.0,
+          4.0,
+          2.0,
+          4.0
+        ],
+        "action": "Triển khai công cụ kiểm kê tài sản tự động thay thế quản lý thủ công.",
+        "wsm_score": 3.25,
+        "tier": "Theo dõi",
+        "rank": 12
+      },
+      {
+        "id": "P3",
+        "phase": "Plan",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Plan – Ecosystem – Social/Inst.",
+        "desc": "Kịch bản phối hợp ứng phó với nhà cung cấp & đối tác",
+        "scores": [
+          3.0,
+          4.0,
+          4.0,
+          2.0
+        ],
+        "action": "Bổ sung điều khoản SLA thông báo sự cố và kênh liên lạc khẩn với nhà cung cấp cloud.",
+        "wsm_score": 3.25,
+        "tier": "Theo dõi",
+        "rank": 13
+      },
+      {
+        "id": "D4",
+        "phase": "Adapt",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Adapt – System – Technical",
+        "desc": "Tự động cập nhật luật phát hiện & kiến trúc từ dữ liệu sự cố",
+        "scores": [
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "action": "Tích hợp phản hồi sự cố vào quy tắc giám sát SIEM và kiểm thử tự động CI/CD.",
+        "wsm_score": 3.0,
+        "tier": "Theo dõi",
+        "rank": 14
+      },
+      {
+        "id": "R4",
+        "phase": "Recover",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Recover – Ecosystem – Social/Inst.",
+        "desc": "Truyền thông minh bạch & khôi phục niềm tin khách hàng/đối tác",
+        "scores": [
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "action": "Soạn sẵn quy trình thông báo sự cố chuẩn cho khách hàng và cơ quan quản lý.",
+        "wsm_score": 3.0,
+        "tier": "Theo dõi",
+        "rank": 15
+      },
+      {
+        "id": "R3",
+        "phase": "Recover",
+        "scale": "Component",
+        "domain": "Technical",
+        "label": "Recover – Component – Technical",
+        "desc": "Khôi phục nhanh cấu hình dịch vụ & máy chủ từ ảnh chuẩn",
+        "scores": [
+          3.0,
+          2.0,
+          2.0,
+          5.0
+        ],
+        "action": "Chuẩn hóa template dựng lại máy chủ tự động (Infrastructure as Code).",
+        "wsm_score": 3.0,
+        "tier": "Theo dõi",
+        "rank": 16
+      }
+    ],
+    "S1": [
+      {
+        "id": "P1",
+        "phase": "Plan",
+        "scale": "Ecosystem",
+        "domain": "Technical",
+        "label": "Plan – Ecosystem – Technical",
+        "desc": "Kiểm soát phụ thuộc phần mềm & chuỗi cung ứng (SBOM)",
+        "scores": [
+          5.0,
+          5.0,
+          5.0,
+          2.0
+        ],
+        "action": "Thiết lập danh mục SBOM tự động và kiểm tra thư viện bên thứ ba trước khi phát hành.",
+        "wsm_score": 4.712,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 1
+      },
+      {
+        "id": "R1",
+        "phase": "Recover",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Recover – System – Technical",
+        "desc": "Cơ chế dự phòng (Failover) & kiểm thử khôi phục từ bản sao lưu",
+        "scores": [
+          5.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "action": "Xây dựng quy trình diễn tập khôi phục (Restore Drill) định kỳ đo RTO/RPO.",
+        "wsm_score": 4.466,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 2
+      },
+      {
+        "id": "A2",
+        "phase": "Absorb",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Absorb – System – Technical",
+        "desc": "Phân vùng mạng (Segmentation) hạn chế di chuyển ngang",
+        "scores": [
+          5.0,
+          4.0,
+          5.0,
+          2.0
+        ],
+        "action": "Áp dụng phân vùng vùng dữ liệu cốt lõi và chặn kết nối ngang không cần thiết.",
+        "wsm_score": 4.435,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 3
+      },
+      {
+        "id": "D3",
+        "phase": "Adapt",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Adapt – Ecosystem – Social/Inst.",
+        "desc": "Cải tiến hợp đồng minh bạch & giảm phụ thuộc đơn nhà cung cấp cloud",
+        "scores": [
+          4.0,
+          5.0,
+          5.0,
+          1.0
+        ],
+        "action": "Đánh giá phương án dự phòng đa nhà cung cấp và cập nhật yêu cầu minh bạch hợp đồng.",
+        "wsm_score": 4.15,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 4
+      },
+      {
+        "id": "D1",
+        "phase": "Adapt",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Adapt – Organization – Human",
+        "desc": "Vòng phản hồi học hỏi & cập nhật quy trình sau sự cố",
+        "scores": [
+          4.0,
+          5.0,
+          3.0,
+          4.0
+        ],
+        "action": "Áp dụng đánh giá sau sự cố (Post-mortem) bắt buộc và cập nhật tài liệu đào tạo.",
+        "wsm_score": 4.116,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 5
+      },
+      {
+        "id": "P4",
+        "phase": "Plan",
+        "scale": "System",
+        "domain": "Human",
+        "label": "Plan – System – Human",
+        "desc": "Đào tạo nhận thức & diễn tập kịch bản sự cố cho đội vận hành",
+        "scores": [
+          4.0,
+          4.0,
+          3.0,
+          5.0
+        ],
+        "action": "Tổ chức diễn tập tabletop định kỳ 6 tháng/lần cho nhóm IT và quản lý vận hành.",
+        "wsm_score": 3.935,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 6
+      },
+      {
+        "id": "D2",
+        "phase": "Adapt",
+        "scale": "Organization",
+        "domain": "Organizational",
+        "label": "Adapt – Organization – Organizational",
+        "desc": "Rà soát quản trị phần mềm nguồn mở & điều chỉnh chính sách nội bộ",
+        "scores": [
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "action": "Thiết lập quy trình phê duyệt thư viện nguồn mở và rà soát định kỳ chính sách.",
+        "wsm_score": 3.904,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 7
+      },
+      {
+        "id": "R2",
+        "phase": "Recover",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Recover – Organization – Human",
+        "desc": "Phối hợp nhân sự đa phòng ban & đối tác xoay vòng khóa/khôi phục",
+        "scores": [
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "action": "Thiết lập đội ứng phó liên phòng ban và kịch bản xoay vòng khóa/thông tin xác thực.",
+        "wsm_score": 3.904,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 8
+      },
+      {
+        "id": "A3",
+        "phase": "Absorb",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Absorb – Organization – Human",
+        "desc": "Quy trình phân quyền & ra quyết định nhanh dưới áp lực sự cố",
+        "scores": [
+          4.0,
+          3.0,
+          3.0,
+          4.0
+        ],
+        "action": "Ban hành ma trận phân quyền xử lý khẩn cấp (RACI) khi xảy ra gián đoạn dịch vụ.",
+        "wsm_score": 3.562,
+        "tier": "Theo dõi",
+        "rank": 9
+      },
+      {
+        "id": "P2",
+        "phase": "Plan",
+        "scale": "Organization",
+        "domain": "Organizational",
+        "label": "Plan – Organization – Organizational",
+        "desc": "Hoạch định ngân sách & kế hoạch duy trì hoạt động (BCP)",
+        "scores": [
+          4.0,
+          3.0,
+          3.0,
+          4.0
+        ],
+        "action": "Chuẩn hóa ngân sách ứng phó và phân công rõ thẩm quyền ra quyết định khi có sự cố.",
+        "wsm_score": 3.562,
+        "tier": "Theo dõi",
+        "rank": 10
+      },
+      {
+        "id": "A1",
+        "phase": "Absorb",
+        "scale": "Component",
+        "domain": "Technical",
+        "label": "Absorb – Component – Technical",
+        "desc": "Xác thực đa yếu tố (MFA), quản lý khóa & vá lỗ hổng",
+        "scores": [
+          4.0,
+          2.0,
+          3.0,
+          5.0
+        ],
+        "action": "Mở rộng MFA đồng bộ sang toàn bộ tài khoản nội bộ và rút ngắn SLA vá lỗi.",
+        "wsm_score": 3.381,
+        "tier": "Theo dõi",
+        "rank": 11
+      },
+      {
+        "id": "P3",
+        "phase": "Plan",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Plan – Ecosystem – Social/Inst.",
+        "desc": "Kịch bản phối hợp ứng phó với nhà cung cấp & đối tác",
+        "scores": [
+          3.0,
+          4.0,
+          4.0,
+          2.0
+        ],
+        "action": "Bổ sung điều khoản SLA thông báo sự cố và kênh liên lạc khẩn với nhà cung cấp cloud.",
+        "wsm_score": 3.342,
+        "tier": "Theo dõi",
+        "rank": 12
+      },
+      {
+        "id": "A4",
+        "phase": "Absorb",
+        "scale": "Component",
+        "domain": "Organizational",
+        "label": "Absorb – Component – Organizational",
+        "desc": "Kiểm kê tài sản & quản lý cấu hình chuẩn thiết bị",
+        "scores": [
+          3.0,
+          4.0,
+          2.0,
+          4.0
+        ],
+        "action": "Triển khai công cụ kiểm kê tài sản tự động thay thế quản lý thủ công.",
+        "wsm_score": 3.212,
+        "tier": "Theo dõi",
+        "rank": 13
+      },
+      {
+        "id": "D4",
+        "phase": "Adapt",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Adapt – System – Technical",
+        "desc": "Tự động cập nhật luật phát hiện & kiến trúc từ dữ liệu sự cố",
+        "scores": [
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "action": "Tích hợp phản hồi sự cố vào quy tắc giám sát SIEM và kiểm thử tự động CI/CD.",
+        "wsm_score": 3.0,
+        "tier": "Theo dõi",
+        "rank": 14
+      },
+      {
+        "id": "R4",
+        "phase": "Recover",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Recover – Ecosystem – Social/Inst.",
+        "desc": "Truyền thông minh bạch & khôi phục niềm tin khách hàng/đối tác",
+        "scores": [
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "action": "Soạn sẵn quy trình thông báo sự cố chuẩn cho khách hàng và cơ quan quản lý.",
+        "wsm_score": 3.0,
+        "tier": "Theo dõi",
+        "rank": 15
+      },
+      {
+        "id": "R3",
+        "phase": "Recover",
+        "scale": "Component",
+        "domain": "Technical",
+        "label": "Recover – Component – Technical",
+        "desc": "Khôi phục nhanh cấu hình dịch vụ & máy chủ từ ảnh chuẩn",
+        "scores": [
+          3.0,
+          2.0,
+          2.0,
+          5.0
+        ],
+        "action": "Chuẩn hóa template dựng lại máy chủ tự động (Infrastructure as Code).",
+        "wsm_score": 2.754,
+        "tier": "Theo dõi",
+        "rank": 16
+      }
+    ],
+    "S2": [
+      {
+        "id": "P1",
+        "phase": "Plan",
+        "scale": "Ecosystem",
+        "domain": "Technical",
+        "label": "Plan – Ecosystem – Technical",
+        "desc": "Kiểm soát phụ thuộc phần mềm & chuỗi cung ứng (SBOM)",
+        "scores": [
+          5.0,
+          5.0,
+          5.0,
+          2.0
+        ],
+        "action": "Thiết lập danh mục SBOM tự động và kiểm tra thư viện bên thứ ba trước khi phát hành.",
+        "wsm_score": 4.727,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 1
+      },
+      {
+        "id": "A2",
+        "phase": "Absorb",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Absorb – System – Technical",
+        "desc": "Phân vùng mạng (Segmentation) hạn chế di chuyển ngang",
+        "scores": [
+          5.0,
+          4.0,
+          5.0,
+          2.0
+        ],
+        "action": "Áp dụng phân vùng vùng dữ liệu cốt lõi và chặn kết nối ngang không cần thiết.",
+        "wsm_score": 4.545,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 2
+      },
+      {
+        "id": "R1",
+        "phase": "Recover",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Recover – System – Technical",
+        "desc": "Cơ chế dự phòng (Failover) & kiểm thử khôi phục từ bản sao lưu",
+        "scores": [
+          5.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "action": "Xây dựng quy trình diễn tập khôi phục (Restore Drill) định kỳ đo RTO/RPO.",
+        "wsm_score": 4.363,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 3
+      },
+      {
+        "id": "D3",
+        "phase": "Adapt",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Adapt – Ecosystem – Social/Inst.",
+        "desc": "Cải tiến hợp đồng minh bạch & giảm phụ thuộc đơn nhà cung cấp cloud",
+        "scores": [
+          4.0,
+          5.0,
+          5.0,
+          1.0
+        ],
+        "action": "Đánh giá phương án dự phòng đa nhà cung cấp và cập nhật yêu cầu minh bạch hợp đồng.",
+        "wsm_score": 4.272,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 4
+      },
+      {
+        "id": "D2",
+        "phase": "Adapt",
+        "scale": "Organization",
+        "domain": "Organizational",
+        "label": "Adapt – Organization – Organizational",
+        "desc": "Rà soát quản trị phần mềm nguồn mở & điều chỉnh chính sách nội bộ",
+        "scores": [
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "action": "Thiết lập quy trình phê duyệt thư viện nguồn mở và rà soát định kỳ chính sách.",
+        "wsm_score": 3.909,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 5
+      },
+      {
+        "id": "R2",
+        "phase": "Recover",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Recover – Organization – Human",
+        "desc": "Phối hợp nhân sự đa phòng ban & đối tác xoay vòng khóa/khôi phục",
+        "scores": [
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "action": "Thiết lập đội ứng phó liên phòng ban và kịch bản xoay vòng khóa/thông tin xác thực.",
+        "wsm_score": 3.909,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 6
+      },
+      {
+        "id": "D1",
+        "phase": "Adapt",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Adapt – Organization – Human",
+        "desc": "Vòng phản hồi học hỏi & cập nhật quy trình sau sự cố",
+        "scores": [
+          4.0,
+          5.0,
+          3.0,
+          4.0
+        ],
+        "action": "Áp dụng đánh giá sau sự cố (Post-mortem) bắt buộc và cập nhật tài liệu đào tạo.",
+        "wsm_score": 3.818,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 7
+      },
+      {
+        "id": "P4",
+        "phase": "Plan",
+        "scale": "System",
+        "domain": "Human",
+        "label": "Plan – System – Human",
+        "desc": "Đào tạo nhận thức & diễn tập kịch bản sự cố cho đội vận hành",
+        "scores": [
+          4.0,
+          4.0,
+          3.0,
+          5.0
+        ],
+        "action": "Tổ chức diễn tập tabletop định kỳ 6 tháng/lần cho nhóm IT và quản lý vận hành.",
+        "wsm_score": 3.727,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 8
+      },
+      {
+        "id": "A3",
+        "phase": "Absorb",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Absorb – Organization – Human",
+        "desc": "Quy trình phân quyền & ra quyết định nhanh dưới áp lực sự cố",
+        "scores": [
+          4.0,
+          3.0,
+          3.0,
+          4.0
+        ],
+        "action": "Ban hành ma trận phân quyền xử lý khẩn cấp (RACI) khi xảy ra gián đoạn dịch vụ.",
+        "wsm_score": 3.454,
+        "tier": "Theo dõi",
+        "rank": 9
+      },
+      {
+        "id": "P2",
+        "phase": "Plan",
+        "scale": "Organization",
+        "domain": "Organizational",
+        "label": "Plan – Organization – Organizational",
+        "desc": "Hoạch định ngân sách & kế hoạch duy trì hoạt động (BCP)",
+        "scores": [
+          4.0,
+          3.0,
+          3.0,
+          4.0
+        ],
+        "action": "Chuẩn hóa ngân sách ứng phó và phân công rõ thẩm quyền ra quyết định khi có sự cố.",
+        "wsm_score": 3.454,
+        "tier": "Theo dõi",
+        "rank": 10
+      },
+      {
+        "id": "P3",
+        "phase": "Plan",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Plan – Ecosystem – Social/Inst.",
+        "desc": "Kịch bản phối hợp ứng phó với nhà cung cấp & đối tác",
+        "scores": [
+          3.0,
+          4.0,
+          4.0,
+          2.0
+        ],
+        "action": "Bổ sung điều khoản SLA thông báo sự cố và kênh liên lạc khẩn với nhà cung cấp cloud.",
+        "wsm_score": 3.454,
+        "tier": "Theo dõi",
+        "rank": 11
+      },
+      {
+        "id": "A1",
+        "phase": "Absorb",
+        "scale": "Component",
+        "domain": "Technical",
+        "label": "Absorb – Component – Technical",
+        "desc": "Xác thực đa yếu tố (MFA), quản lý khóa & vá lỗ hổng",
+        "scores": [
+          4.0,
+          2.0,
+          3.0,
+          5.0
+        ],
+        "action": "Mở rộng MFA đồng bộ sang toàn bộ tài khoản nội bộ và rút ngắn SLA vá lỗi.",
+        "wsm_score": 3.363,
+        "tier": "Theo dõi",
+        "rank": 12
+      },
+      {
+        "id": "D4",
+        "phase": "Adapt",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Adapt – System – Technical",
+        "desc": "Tự động cập nhật luật phát hiện & kiến trúc từ dữ liệu sự cố",
+        "scores": [
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "action": "Tích hợp phản hồi sự cố vào quy tắc giám sát SIEM và kiểm thử tự động CI/CD.",
+        "wsm_score": 3.0,
+        "tier": "Theo dõi",
+        "rank": 13
+      },
+      {
+        "id": "R4",
+        "phase": "Recover",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Recover – Ecosystem – Social/Inst.",
+        "desc": "Truyền thông minh bạch & khôi phục niềm tin khách hàng/đối tác",
+        "scores": [
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "action": "Soạn sẵn quy trình thông báo sự cố chuẩn cho khách hàng và cơ quan quản lý.",
+        "wsm_score": 3.0,
+        "tier": "Theo dõi",
+        "rank": 14
+      },
+      {
+        "id": "A4",
+        "phase": "Absorb",
+        "scale": "Component",
+        "domain": "Organizational",
+        "label": "Absorb – Component – Organizational",
+        "desc": "Kiểm kê tài sản & quản lý cấu hình chuẩn thiết bị",
+        "scores": [
+          3.0,
+          4.0,
+          2.0,
+          4.0
+        ],
+        "action": "Triển khai công cụ kiểm kê tài sản tự động thay thế quản lý thủ công.",
+        "wsm_score": 2.909,
+        "tier": "Theo dõi",
+        "rank": 15
+      },
+      {
+        "id": "R3",
+        "phase": "Recover",
+        "scale": "Component",
+        "domain": "Technical",
+        "label": "Recover – Component – Technical",
+        "desc": "Khôi phục nhanh cấu hình dịch vụ & máy chủ từ ảnh chuẩn",
+        "scores": [
+          3.0,
+          2.0,
+          2.0,
+          5.0
+        ],
+        "action": "Chuẩn hóa template dựng lại máy chủ tự động (Infrastructure as Code).",
+        "wsm_score": 2.636,
+        "tier": "Theo dõi",
+        "rank": 16
+      }
+    ],
+    "S3": [
+      {
+        "id": "R1",
+        "phase": "Recover",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Recover – System – Technical",
+        "desc": "Cơ chế dự phòng (Failover) & kiểm thử khôi phục từ bản sao lưu",
+        "scores": [
+          5.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "action": "Xây dựng quy trình diễn tập khôi phục (Restore Drill) định kỳ đo RTO/RPO.",
+        "wsm_score": 4.281,
+        "tier": "Ưu tiên 1 (Nguy hiểm)",
+        "rank": 1
+      },
+      {
+        "id": "D1",
+        "phase": "Adapt",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Adapt – Organization – Human",
+        "desc": "Vòng phản hồi học hỏi & cập nhật quy trình sau sự cố",
+        "scores": [
+          4.0,
+          5.0,
+          3.0,
+          4.0
+        ],
+        "action": "Áp dụng đánh giá sau sự cố (Post-mortem) bắt buộc và cập nhật tài liệu đào tạo.",
+        "wsm_score": 4.184,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 2
+      },
+      {
+        "id": "P1",
+        "phase": "Plan",
+        "scale": "Ecosystem",
+        "domain": "Technical",
+        "label": "Plan – Ecosystem – Technical",
+        "desc": "Kiểm soát phụ thuộc phần mềm & chuỗi cung ứng (SBOM)",
+        "scores": [
+          5.0,
+          5.0,
+          5.0,
+          2.0
+        ],
+        "action": "Thiết lập danh mục SBOM tự động và kiểm tra thư viện bên thứ ba trước khi phát hành.",
+        "wsm_score": 4.159,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 3
+      },
+      {
+        "id": "P4",
+        "phase": "Plan",
+        "scale": "System",
+        "domain": "Human",
+        "label": "Plan – System – Human",
+        "desc": "Đào tạo nhận thức & diễn tập kịch bản sự cố cho đội vận hành",
+        "scores": [
+          4.0,
+          4.0,
+          3.0,
+          5.0
+        ],
+        "action": "Tổ chức diễn tập tabletop định kỳ 6 tháng/lần cho nhóm IT và quản lý vận hành.",
+        "wsm_score": 4.153,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 4
+      },
+      {
+        "id": "A2",
+        "phase": "Absorb",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Absorb – System – Technical",
+        "desc": "Phân vùng mạng (Segmentation) hạn chế di chuyển ngang",
+        "scores": [
+          5.0,
+          4.0,
+          5.0,
+          2.0
+        ],
+        "action": "Áp dụng phân vùng vùng dữ liệu cốt lõi và chặn kết nối ngang không cần thiết.",
+        "wsm_score": 3.848,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 5
+      },
+      {
+        "id": "D2",
+        "phase": "Adapt",
+        "scale": "Organization",
+        "domain": "Organizational",
+        "label": "Adapt – Organization – Organizational",
+        "desc": "Rà soát quản trị phần mềm nguồn mở & điều chỉnh chính sách nội bộ",
+        "scores": [
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "action": "Thiết lập quy trình phê duyệt thư viện nguồn mở và rà soát định kỳ chính sách.",
+        "wsm_score": 3.72,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 6
+      },
+      {
+        "id": "R2",
+        "phase": "Recover",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Recover – Organization – Human",
+        "desc": "Phối hợp nhân sự đa phòng ban & đối tác xoay vòng khóa/khôi phục",
+        "scores": [
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "action": "Thiết lập đội ứng phó liên phòng ban và kịch bản xoay vòng khóa/thông tin xác thực.",
+        "wsm_score": 3.72,
+        "tier": "Ưu tiên 2 (Cần cải thiện)",
+        "rank": 7
+      },
+      {
+        "id": "D3",
+        "phase": "Adapt",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Adapt – Ecosystem – Social/Inst.",
+        "desc": "Cải tiến hợp đồng minh bạch & giảm phụ thuộc đơn nhà cung cấp cloud",
+        "scores": [
+          4.0,
+          5.0,
+          5.0,
+          1.0
+        ],
+        "action": "Đánh giá phương án dự phòng đa nhà cung cấp và cập nhật yêu cầu minh bạch hợp đồng.",
+        "wsm_score": 3.598,
+        "tier": "Theo dõi",
+        "rank": 8
+      },
+      {
+        "id": "A3",
+        "phase": "Absorb",
+        "scale": "Organization",
+        "domain": "Human",
+        "label": "Absorb – Organization – Human",
+        "desc": "Quy trình phân quyền & ra quyết định nhanh dưới áp lực sự cố",
+        "scores": [
+          4.0,
+          3.0,
+          3.0,
+          4.0
+        ],
+        "action": "Ban hành ma trận phân quyền xử lý khẩn cấp (RACI) khi xảy ra gián đoạn dịch vụ.",
+        "wsm_score": 3.561,
+        "tier": "Theo dõi",
+        "rank": 9
+      },
+      {
+        "id": "P2",
+        "phase": "Plan",
+        "scale": "Organization",
+        "domain": "Organizational",
+        "label": "Plan – Organization – Organizational",
+        "desc": "Hoạch định ngân sách & kế hoạch duy trì hoạt động (BCP)",
+        "scores": [
+          4.0,
+          3.0,
+          3.0,
+          4.0
+        ],
+        "action": "Chuẩn hóa ngân sách ứng phó và phân công rõ thẩm quyền ra quyết định khi có sự cố.",
+        "wsm_score": 3.561,
+        "tier": "Theo dõi",
+        "rank": 10
+      },
+      {
+        "id": "A1",
+        "phase": "Absorb",
+        "scale": "Component",
+        "domain": "Technical",
+        "label": "Absorb – Component – Technical",
+        "desc": "Xác thực đa yếu tố (MFA), quản lý khóa & vá lỗ hổng",
+        "scores": [
+          4.0,
+          2.0,
+          3.0,
+          5.0
+        ],
+        "action": "Mở rộng MFA đồng bộ sang toàn bộ tài khoản nội bộ và rút ngắn SLA vá lỗi.",
+        "wsm_score": 3.53,
+        "tier": "Theo dõi",
+        "rank": 11
+      },
+      {
+        "id": "A4",
+        "phase": "Absorb",
+        "scale": "Component",
+        "domain": "Organizational",
+        "label": "Absorb – Component – Organizational",
+        "desc": "Kiểm kê tài sản & quản lý cấu hình chuẩn thiết bị",
+        "scores": [
+          3.0,
+          4.0,
+          2.0,
+          4.0
+        ],
+        "action": "Triển khai công cụ kiểm kê tài sản tự động thay thế quản lý thủ công.",
+        "wsm_score": 3.465,
+        "tier": "Theo dõi",
+        "rank": 12
+      },
+      {
+        "id": "P3",
+        "phase": "Plan",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Plan – Ecosystem – Social/Inst.",
+        "desc": "Kịch bản phối hợp ứng phó với nhà cung cấp & đối tác",
+        "scores": [
+          3.0,
+          4.0,
+          4.0,
+          2.0
+        ],
+        "action": "Bổ sung điều khoản SLA thông báo sự cố và kênh liên lạc khẩn với nhà cung cấp cloud.",
+        "wsm_score": 3.159,
+        "tier": "Theo dõi",
+        "rank": 13
+      },
+      {
+        "id": "R3",
+        "phase": "Recover",
+        "scale": "Component",
+        "domain": "Technical",
+        "label": "Recover – Component – Technical",
+        "desc": "Khôi phục nhanh cấu hình dịch vụ & máy chủ từ ảnh chuẩn",
+        "scores": [
+          3.0,
+          2.0,
+          2.0,
+          5.0
+        ],
+        "action": "Chuẩn hóa template dựng lại máy chủ tự động (Infrastructure as Code).",
+        "wsm_score": 3.122,
+        "tier": "Theo dõi",
+        "rank": 14
+      },
+      {
+        "id": "D4",
+        "phase": "Adapt",
+        "scale": "System",
+        "domain": "Technical",
+        "label": "Adapt – System – Technical",
+        "desc": "Tự động cập nhật luật phát hiện & kiến trúc từ dữ liệu sự cố",
+        "scores": [
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "action": "Tích hợp phản hồi sự cố vào quy tắc giám sát SIEM và kiểm thử tự động CI/CD.",
+        "wsm_score": 3.0,
+        "tier": "Theo dõi",
+        "rank": 15
+      },
+      {
+        "id": "R4",
+        "phase": "Recover",
+        "scale": "Ecosystem",
+        "domain": "Social/Inst.",
+        "label": "Recover – Ecosystem – Social/Inst.",
+        "desc": "Truyền thông minh bạch & khôi phục niềm tin khách hàng/đối tác",
+        "scores": [
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "action": "Soạn sẵn quy trình thông báo sự cố chuẩn cho khách hàng và cơ quan quản lý.",
+        "wsm_score": 3.0,
+        "tier": "Theo dõi",
+        "rank": 16
+      }
+    ]
+  },
+  "phase_stats": {
+    "Plan": {
+      "Baseline": 3.75,
+      "S1": 3.888,
+      "S2": 3.841,
+      "S3": 3.758
+    },
+    "Absorb": {
+      "Baseline": 3.562,
+      "S1": 3.647,
+      "S2": 3.568,
+      "S3": 3.601
+    },
+    "Recover": {
+      "Baseline": 3.5,
+      "S1": 3.531,
+      "S2": 3.477,
+      "S3": 3.531
+    },
+    "Adapt": {
+      "Baseline": 3.625,
+      "S1": 3.792,
+      "S2": 3.75,
+      "S3": 3.625
+    }
+  },
+  "stability_rounds": [
+    {
+      "round": 1,
+      "seed": 42,
+      "trials": 100,
+      "mean_spearman": 0.9883,
+      "min_spearman": 0.9735,
+      "std_spearman": 0.0061,
+      "top5_retention_pct": 98.0,
+      "mean_latency_ms": 0.0668,
+      "p95_latency_ms": 0.092
+    },
+    {
+      "round": 2,
+      "seed": 100,
+      "trials": 100,
+      "mean_spearman": 0.9871,
+      "min_spearman": 0.9735,
+      "std_spearman": 0.0052,
+      "top5_retention_pct": 99.0,
+      "mean_latency_ms": 0.0648,
+      "p95_latency_ms": 0.0933
+    },
+    {
+      "round": 3,
+      "seed": 2026,
+      "trials": 100,
+      "mean_spearman": 0.9876,
+      "min_spearman": 0.9647,
+      "std_spearman": 0.0061,
+      "top5_retention_pct": 99.0,
+      "mean_latency_ms": 0.0801,
+      "p95_latency_ms": 0.1157
+    }
+  ],
+  "tests": [
+    {
+      "name": "1. Ma trận AHP hợp lệ (S1)",
+      "category": "Độ đúng",
+      "passed": true,
+      "detail": "CR=0.0115 < 0.10"
+    },
+    {
+      "name": "2. Ma trận AHP kịch bản S2 & S3",
+      "category": "Độ đúng",
+      "passed": true,
+      "detail": "S2 CR=0.0, S3 CR=0.0076"
+    },
+    {
+      "name": "3. Tổng vector trọng số Σw = 1,000",
+      "category": "Độ đúng",
+      "passed": true,
+      "detail": "sum=1.0000"
+    },
+    {
+      "name": "4. Từ chối ma trận không nhất quán (CR ≥ 0,10)",
+      "category": "Tình huống lỗi",
+      "passed": true,
+      "detail": "Ma trận không nhất quán: CR = 1.7619 >= 0.10."
+    },
+    {
+      "name": "5. Từ chối ma trận không đối nghịch (aᵢⱼ·aⱼᵢ ≠ 1)",
+      "category": "Tình huống lỗi",
+      "passed": true,
+      "detail": "Ma trận không đối nghịch tại (0,1): 3.0 * 0.5 != 1."
+    },
+    {
+      "name": "6. Từ chối phần tử đường chéo khác 1",
+      "category": "Tình huống lỗi",
+      "passed": true,
+      "detail": "Phần tử đường chéo A[0,0] phải bằng 1."
+    },
+    {
+      "name": "7. Từ chối giá trị ngoài thang Saaty [1/9, 9]",
+      "category": "Tình huống lỗi",
+      "passed": true,
+      "detail": "Giá trị A[0,1]=12.0 nằm ngoài thang Saaty [1/9, 9]."
+    },
+    {
+      "name": "8. Từ chối điểm đánh giá ngoài thang 1–5",
+      "category": "Tình huống lỗi",
+      "passed": true,
+      "detail": "Điểm tiêu chí 6 của X1 nằm ngoài thang [1, 5]."
+    },
+    {
+      "name": "9. Từ chối dữ liệu rỗng hoặc thiếu trường",
+      "category": "Tình huống lỗi",
+      "passed": true,
+      "detail": "Danh sách giao điểm rỗng."
+    },
+    {
+      "name": "10. Xếp hạng đầy đủ 16 giao điểm & ổn định khi trùng điểm",
+      "category": "Độ đúng",
+      "passed": true,
+      "detail": "16/16 ô, Top1=P1"
+    }
+  ],
+  "tests_passed": 10,
+  "tests_total": 10
+}

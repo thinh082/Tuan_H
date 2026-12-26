@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.tmp
+~$*.docx
+~$*.pptx
+.DS_Store
+Thumbs.db
+tmp/test_blank.docx
+tmp/x2t_params.xml
+tmp/audit_report.txt

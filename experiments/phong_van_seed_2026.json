@@ -1,0 +1,194 @@
+{
+  "to_chuc": "Doanh Nghiep Mau A - He Thong Dich Vu Truc Tuyen",
+  "ngay_danh_gia": "2026-10-24",
+  "phien_ban_khung": "NIST SP 800-53 Rev 5 / Zero Trust 5 Pillars",
+  "danh_sach_kiem_soat": [
+    {
+      "ma_kiem_soat": "ia-2",
+      "tru_cot": "Identity",
+      "tieu_de": "Xac thuc va Dinh danh nguoi dung (MFA)",
+      "muc_tieu": 5,
+      "trang_thai": "chua_dat",
+      "ghi_chu_kiem_toan": "MFA da bat cho 100% tai khoan quan tri, nhung nhan vien van phong van dung mat khau don le tren he thong ERP cu.",
+      "muc_do_nghiem_trong": 5,
+      "chi_phi": 2,
+      "do_phuc_tap": 2
+    },
+    {
+      "ma_kiem_soat": "ac-2",
+      "tru_cot": "Identity",
+      "tieu_de": "Quan ly tai khoan va vong doi nguoi dung",
+      "muc_tieu": 4,
+      "trang_thai": "mot_phan",
+      "ghi_chu_kiem_toan": "Co quy trinh thu hoi quyen khi nghi viec nhung chua tu dong hoa, ton tai do tre 48h.",
+      "muc_do_nghiem_trong": 4,
+      "chi_phi": 2,
+      "do_phuc_tap": 3
+    },
+    {
+      "ma_kiem_soat": "ia-5",
+      "tru_cot": "Identity",
+      "tieu_de": "Quan ly trinh xac thuc va chinh sach mat khau",
+      "muc_tieu": 4,
+      "trang_thai": "dat",
+      "ghi_chu_kiem_toan": "Chinh sach do dai toi thieu 14 ky tu, chong trung lap voi danh sach mat khau bi lo.",
+      "muc_do_nghiem_trong": 3,
+      "chi_phi": 1,
+      "do_phuc_tap": 1
+    },
+    {
+      "ma_kiem_soat": "ac-3",
+      "tru_cot": "Identity",
+      "tieu_de": "Thuc thi quyen truy cap dua tren vai tro (RBAC)",
+      "muc_tieu": 5,
+      "trang_thai": "chua_dat",
+      "ghi_chu_kiem_toan": "Nhieu tai khoan service co quyen root/admin chung, chua ap dung dac quyen toi thieu.",
+      "muc_do_nghiem_trong": 5,
+      "chi_phi": 3,
+      "do_phuc_tap": 4
+    },
+    {
+      "ma_kiem_soat": "cm-2",
+      "tru_cot": "Device",
+      "tieu_de": "Cau hinh chuan he thong (Baseline Configuration)",
+      "muc_tieu": 4,
+      "trang_thai": "mot_phan",
+      "ghi_chu_kiem_toan": "Server Linux co hardening theo CIS Benchmark, nhung may tram nguoi dung chua ap dung GPO dong bo.",
+      "muc_do_nghiem_trong": 4,
+      "chi_phi": 2,
+      "do_phuc_tap": 3
+    },
+    {
+      "ma_kiem_soat": "cm-8",
+      "tru_cot": "Device",
+      "tieu_de": "Kiem ke thanh phan thiet bi va tai san",
+      "muc_tieu": 4,
+      "trang_thai": "chua_dat",
+      "ghi_chu_kiem_toan": "Chua co cong cu Asset Discovery tu dong, danh sach kiem ke van quan ly thu cong bang file Excel.",
+      "muc_do_nghiem_trong": 4,
+      "chi_phi": 2,
+      "do_phuc_tap": 2
+    },
+    {
+      "ma_kiem_soat": "si-3",
+      "tru_cot": "Device",
+      "tieu_de": "Bao ve chong ma doc (EDR/Antivirus)",
+      "muc_tieu": 5,
+      "trang_thai": "dat",
+      "ghi_chu_kiem_toan": "100% may tram va server duoc cai dat agent EDR ket noi truc tiep Cloud SOC.",
+      "muc_do_nghiem_trong": 5,
+      "chi_phi": 4,
+      "do_phuc_tap": 2
+    },
+    {
+      "ma_kiem_soat": "sc-7",
+      "tru_cot": "Network",
+      "tieu_de": "Bao ve ranh gioi mang va phan vung (Segmentation)",
+      "muc_tieu": 5,
+      "trang_thai": "mot_phan",
+      "ghi_chu_kiem_toan": "Co tuong lua phan chia mang Van phong va DMZ, nhung chua ap dung Micro-segmentation noi bo vung du lieu.",
+      "muc_do_nghiem_trong": 5,
+      "chi_phi": 4,
+      "do_phuc_tap": 4
+    },
+    {
+      "ma_kiem_soat": "sc-8",
+      "tru_cot": "Network",
+      "tieu_de": "Bao mat truyen dan tren duong truyen (TLS/VPN)",
+      "muc_tieu": 5,
+      "trang_thai": "dat",
+      "ghi_chu_kiem_toan": "Tat ca giao thuc noi bo va ra ngoai deu bat buoc HTTPS/TLS 1.3.",
+      "muc_do_nghiem_trong": 4,
+      "chi_phi": 1,
+      "do_phuc_tap": 2
+    },
+    {
+      "ma_kiem_soat": "ac-4",
+      "tru_cot": "Network",
+      "tieu_de": "Kiem soat luong thong tin (Information Flow Control)",
+      "muc_tieu": 4,
+      "trang_thai": "chua_dat",
+      "ghi_chu_kiem_toan": "Chua co co che ngan chan ket noi ngang (lateral movement) giua cac server noi bo.",
+      "muc_do_nghiem_trong": 5,
+      "chi_phi": 3,
+      "do_phuc_tap": 4
+    },
+    {
+      "ma_kiem_soat": "sa-8",
+      "tru_cot": "Application",
+      "tieu_de": "Nguyen tac ky thuat an toan phan mem (Secure SDLC)",
+      "muc_tieu": 4,
+      "trang_thai": "mot_phan",
+      "ghi_chu_kiem_toan": "Co huong dan coding an toan OWASP, nhung chua bat buoc qua trinh gate-check tai pipeline CI/CD.",
+      "muc_do_nghiem_trong": 4,
+      "chi_phi": 2,
+      "do_phuc_tap": 3
+    },
+    {
+      "ma_kiem_soat": "si-2",
+      "tru_cot": "Application",
+      "tieu_de": "Va loi va quan ly lo hong ung dung",
+      "muc_tieu": 5,
+      "trang_thai": "mot_phan",
+      "ghi_chu_kiem_toan": "Co quet lo hong hang thang, nhung thoi gian va loi nghiem trong (Critical SLA) van mat trung binh 45 ngay.",
+      "muc_do_nghiem_trong": 5,
+      "chi_phi": 2,
+      "do_phuc_tap": 3
+    },
+    {
+      "ma_kiem_soat": "sa-11",
+      "tru_cot": "Application",
+      "tieu_de": "Kiem thu an toan phan mem (SAST/DAST)",
+      "muc_tieu": 4,
+      "trang_thai": "chua_dat",
+      "ghi_chu_kiem_toan": "Chua tich hop cong cu SAST vao kho ma nguon Git, chi thue pentest 1 lan/nam.",
+      "muc_do_nghiem_trong": 4,
+      "chi_phi": 2,
+      "do_phuc_tap": 2
+    },
+    {
+      "ma_kiem_soat": "sc-28",
+      "tru_cot": "Data",
+      "tieu_de": "Bao ve du lieu luu tru (Data-at-Rest Encryption)",
+      "muc_tieu": 5,
+      "trang_thai": "mot_phan",
+      "ghi_chu_kiem_toan": "Co ma hoa o cung may chu (TDE), nhung khoa ma hoa van duoc luu truc tiep tren cung may chu chua dung KMS/HSM.",
+      "muc_do_nghiem_trong": 5,
+      "chi_phi": 3,
+      "do_phuc_tap": 3
+    },
+    {
+      "ma_kiem_soat": "mp-2",
+      "tru_cot": "Data",
+      "tieu_de": "Kiem soat truy cap phuong tien luu tru",
+      "muc_tieu": 4,
+      "trang_thai": "dat",
+      "ghi_chu_kiem_toan": "Cong USB tren may tram da bi vo hieu hoa qua phan mem tap trung, phong may chu kiem soat the tu.",
+      "muc_do_nghiem_trong": 3,
+      "chi_phi": 1,
+      "do_phuc_tap": 1
+    },
+    {
+      "ma_kiem_soat": "au-2",
+      "tru_cot": "Data",
+      "tieu_de": "Ghi nhat ky va giam sat truy cap du lieu (Audit Trail)",
+      "muc_tieu": 5,
+      "trang_thai": "dat",
+      "ghi_chu_kiem_toan": "Nhat ky truy cap vao bang co chua thong tin khach hang (PII) chua duoc tap trung ve SIEM de phan tich hanh vi.",
+      "muc_do_nghiem_trong": 4,
+      "chi_phi": 2,
+      "do_phuc_tap": 3
+    },
+    {
+      "ma_kiem_soat": "cp-9",
+      "tru_cot": "Data",
+      "tieu_de": "Sao luu he thong va du lieu (Backup & Recovery)",
+      "muc_tieu": 5,
+      "trang_thai": "mot_phan",
+      "ghi_chu_kiem_toan": "Co sao luu hang ngay len Cloud nhung chua dinh ky dien tap khoi phuc (Restore drill) de do thoi gian RTO/RPO.",
+      "muc_do_nghiem_trong": 4,
+      "chi_phi": 2,
+      "do_phuc_tap": 2
+    }
+  ]
+}

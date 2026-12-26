@@ -1,0 +1,4 @@
+Lan_Chay,Ten_Kich_Ban,Seed,Evidence_Coverage_Pct,Diem_Tong_The,Thoi_Gian_ms,Diem_Identity,Diem_Device,Diem_Network,Diem_Application,Diem_Data,Top3_Baseline,Top3_BienThe
+1,Lan 1 (Seed 42) - Tru so chinh (Headquarters),42,100.0,2.79,3.92,3.38,1.83,3.67,2.5,2.5,AU-02 -> AC-04 -> IA-02,AU-02 -> IA-02 -> CM-08
+2,Lan 2 (Seed 100) - Trung tam R&D (Software & Lab),100,100.0,2.32,3.39,1.88,2.67,2.83,1.83,2.5,AC-03 -> AU-02 -> AC-04,AU-02 -> AC-03 -> IA-02
+3,Lan 3 (Seed 2026) - Chi nhanh Van hanh (Branch Office),2026,100.0,2.59,3.42,2.0,2.67,2.83,1.83,3.5,IA-02 -> AC-03 -> AC-04,IA-02 -> AC-03 -> CM-08

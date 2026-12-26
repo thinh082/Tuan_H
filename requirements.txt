@@ -1,0 +1,6 @@
+# Chạy chương trình demo CLI (cube-dss-cli/dss_cli.py): KHÔNG cần thư viện ngoài (100% Python Standard Library, Python >= 3.10).
+# Cài các gói bên dưới khi cần tạo lại hình minh họa, file Word (.docx) hoặc slide (.pptx) trên máy mới:
+python-docx>=1.1.0
+python-pptx>=1.0.0
+Pillow>=10.0.0
+numpy>=1.26.0
